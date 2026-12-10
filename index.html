@@ -1,0 +1,84 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واگیر زیبا</title>
+<style>
+body{font-family:Tahoma;background:#f0f2ff;margin:0;color:#222}
+header{background:#3939a5;color:white;text-align:center;padding:30px}
+main{max-width:850px;margin:25px auto;padding:15px}
+.box{background:white;padding:20px;margin:15px 0;border-radius:15px}
+button{background:#5050d8;color:white;border:0;padding:12px;border-radius:8px;cursor:pointer}
+input,textarea{padding:12px;margin:8px 0;max-width:100%}
+textarea{width:95%;height:130px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 واگیر زیبا</h1>
+<p>وب‌سایت همه‌کاره من</p>
+</header>
+<main>
+<div class="box">
+<h2>📤 آپلود فایل</h2>
+<input type="file" id="files" multiple>
+<div id="list"></div>
+</div>
+<div class="box">
+<h2>🖼️ عکس من</h2>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" style="max-width:100%">
+</div>
+<div class="box">
+<h2>📝 دفترچه یادداشت</h2>
+<textarea id="notes" placeholder="اینجا بنویس..."></textarea>
+<br>
+<button onclick="save()">ذخیره متن</button>
+<button onclick="downloadText()">دانلود متن</button>
+</div>
+<div class="box">
+<h2>💻 ویرایشگر کد</h2>
+<textarea id="code" placeholder="کد خود را بنویس..."></textarea>
+<br>
+<button onclick="downloadCode()">دانلود کد</button>
+</div>
+</main>
+<script>
+const files=document.getElementById('files');
+files.onchange=()=>{
+ const list=document.getElementById('list');
+ list.innerHTML='';
+ [...files.files].forEach(f=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(f);
+  a.download=f.name;
+  a.textContent='دانلود '+f.name;
+  list.appendChild(a);
+  list.appendChild(document.createElement('br'));
+ });
+};
+photo.onchange=()=>{
+ const f=photo.files[0];
+ if(f) preview.src=URL.createObjectURL(f);
+};
+function save(){
+ localStorage.setItem('notes',notes.value);
+ alert('ذخیره شد!');
+}
+notes.value=localStorage.getItem('notes')||'';
+function downloadText(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([notes.value]));
+ a.download='notes.txt';a.click();
+}
+function downloadCode(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([code.value]));
+ a.download='my-code.txt';a.click();
+}
+</script>
+</body>
+</html>
